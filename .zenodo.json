@@ -1,0 +1,57 @@
+{
+  "title": "R and Google Earth Engine scripts for national seagrass above-ground carbon mapping in Indonesia",
+  "upload_type": "software",
+  "description": "<p>R and Google Earth Engine scripts for the article “What pixel-based maps add to area-based estimates of seagrass above-ground carbon: a national test across Indonesia”. The scripts build the training table, tune and validate random forest models on Google Satellite Embeddings and Sentinel-2, map annual seagrass above-ground carbon at 10 m for 2017–2024, compute national and ecoregion totals with their uncertainty, and draw the figures and tables of the article and its Supplement.</p><p>Field data are not included, under Indonesian data-sharing policy. The maps and result tables are archived at https://doi.org/10.5281/zenodo.24388155.</p>",
+  "creators": [
+    {
+      "name": "Hafizt, Muhammad",
+      "affiliation": "School of the Environment, The University of Queensland, Australia; Research Centre for Oceanography, National Research and Innovation Agency (BRIN), Indonesia"
+    },
+    {
+      "name": "McMahon, Kathryn",
+      "affiliation": "School of Science, Centre for People, Place and Planet, Centre for Marine Ecosystems Research, Edith Cowan University, Australia"
+    },
+    {
+      "name": "Roelfsema, Chris",
+      "affiliation": "School of the Environment, The University of Queensland, Australia"
+    },
+    {
+      "name": "Hernawan, Udhi Eko",
+      "affiliation": "Research Centre for Oceanography, National Research and Innovation Agency (BRIN), Indonesia"
+    },
+    {
+      "name": "Adi, Novi Susetyo",
+      "affiliation": "Ministry of Marine Affairs and Fisheries of the Republic of Indonesia"
+    },
+    {
+      "name": "Lyons, Mitchell",
+      "affiliation": "Centre for Sustainable Development Reform, The University of New South Wales, Australia"
+    },
+    {
+      "name": "Phinn, Stuart",
+      "affiliation": "School of the Environment, The University of Queensland, Australia"
+    }
+  ],
+  "license": "MIT",
+  "access_right": "open",
+  "language": "eng",
+  "keywords": [
+    "seagrass",
+    "blue carbon",
+    "above-ground carbon",
+    "Indonesia",
+    "Google Satellite Embeddings",
+    "Sentinel-2",
+    "random forest",
+    "Google Earth Engine",
+    "R"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "10.5281/zenodo.24388155",
+      "relation": "compiles",
+      "resource_type": "dataset",
+      "scheme": "doi"
+    }
+  ]
+}

@@ -47,6 +47,7 @@ seagrass-agc-countrywide-indonesia/
 │   ├── P4_07_gee_results.R         national and ecoregion totals from the GEE exports
 │   ├── P4_08_figures.R             figures of the paper and the Supplement
 │   ├── P4_08b_qgis_layers.R        GIS layers for drawing the study area map in QGIS
+│   ├── P4_08c_ecoregion_labels.R   Fig 3 and Fig 6 with ecoregion names (versions in the article)
 │   ├── P4_09_tables.R              tables of the paper and the Supplement
 │   └── P4_11_zenodo_package.R      open data deposit from processed results only
 ├── GEE/
@@ -101,7 +102,7 @@ to `data/gee/`.
 | 6 | `GEE/P4_G02` to `P4_G05`, `P4_G08`, `P4_G08b`, `P4_G09` | Sums, distance to samples, temporal checks, mask options, figure grids, presence model CV |
 | 7 | `R/P4_03_validation.R` | Leak-free cross-validation of every method (2–3.5 h) |
 | 8 | `R/P4_04_metrics.R`, `R/P4_05_tier_uncertainty.R`, `R/P4_07_gee_results.R` | Accuracy, uncertainty, national and ecoregion totals |
-| 9 | `R/P4_08_figures.R`, `R/P4_08b_qgis_layers.R`, `R/P4_09_tables.R` | Figures, GIS layers and tables |
+| 9 | `R/P4_08_figures.R`, `R/P4_08c_ecoregion_labels.R`, `R/P4_08b_qgis_layers.R`, `R/P4_09_tables.R` | Figures (Fig 3 and Fig 6 with ecoregion names from `P4_08c`), GIS layers and tables |
 | 10 | `GEE/P4_G10_export_zenodo.js`, then `R/P4_11_zenodo_package.R` | Open data deposit (see Data availability) |
 
 `R/P4_01a` and `R/P4_01b` are optional diagnostics and are not used for the
@@ -126,14 +127,15 @@ tables are sums of both parts.
   accuracy is also tested for held-out sites, meadows and ecoregions. The
   sample build, folds and seeds are unchanged, so the GSE predictions and maps
   are those of the previous version.
-- The thesis version is kept on branch `thesis-chapter5` and tag `thesis-v1`.
+- The thesis version is in the commit history at `32b0fff`, before the scripts
+  were replaced by the paper version.
 
 ## Data availability
 
 Field data are not shared, under Indonesian data-sharing policy. They are
 available from the corresponding author on reasonable request, with
 permission from the data custodians. The processed results are on Zenodo
-(DOI to be added): the seagrass extent, the annual AGC maps for 2017–2024 and
+(https://doi.org/10.5281/zenodo.24388155): the seagrass extent, the annual AGC maps for 2017–2024 and
 their mean, the tables of the paper and the Supplement, and the extent by
 distance class per 0.1° cell. `P4_11_zenodo_package.R` builds this deposit and
 stops if a table holds sample IDs, coordinates or sample-level rows.
