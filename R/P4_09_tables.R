@@ -6,24 +6,27 @@
 # result CSV, so a table and its source can be checked line by line.
 #
 # Main tables (numbers in TABNUM below; renumber there when the text is written)
-#   Table 1  Field data by ecoregion: extent, samples, sites and meadows tested, Tier 2 stratum
-#   Table 2  AGC totals by method, by ecoregion and for Indonesia (aim 1)
-#   Table 3  Inventory-level validation: sites, meadows and ecoregions held out (aim 2)
+#   Table 1  totals        AGC totals by method, by ecoregion and for Indonesia (aim 1)
+#   Table 2  inventory     Inventory-level validation with all AGC samples (aim 2)
 # Supplement (order of first citation in the manuscript; numbers set in TABNUM)
-#   S1  samples_year   AGC samples by ecoregion and survey year
-#   S2  s2_avail       Sentinel-2 L2A availability at the AGC samples, by survey year and ecoregion
-#   S3  pa_cv          Presence model cross-validation (P4_G09)
-#   S4  in_extent      AGC samples inside the extent and the masks that removed the rest
-#   S5  extent_kkp     Extent under the geomorphic mask options and the KKP 2025 area
-#   S6  rf_settings    Random forest settings of the four AGC models
-#   S7  tier1_year     Tier 1 by survey year and the survey composition
-#   S8  tier2_strata   Tier 2 strata: ecoregion means, effective n, totals and leave-one-year-out range
-#   S9  national_year  National AGC by year and method (95 % CI)
-#   S10 uncertainty    Clustering, uncertainty parameters and checks of the totals
-#   S11 site_eco       Site-level accuracy by ecoregion
-#   S12 lolo           Accuracy for each ecoregion when it is held out
-#   S13 sample_level   Sample-level accuracy by validation design, method and sample set
-#   S14 dist_cv        Distance to AGC samples and between-year CV by ecoregion
+#   S1  data           Field data by ecoregion: extent, samples, sites and meadows tested, Tier 2 stratum
+#   S2  samples_year   AGC samples by ecoregion and survey year
+#   S3  s2_avail       Sentinel-2 L2A availability at the AGC samples, by survey year and ecoregion
+#   S4  pa_cv          Presence model cross-validation (P4_G09)
+#   S5  in_extent      AGC samples inside the extent and the masks that removed the rest
+#   S6  extent_kkp     Extent under the geomorphic mask options and the KKP 2025 area
+#   S7  rf_settings    Random forest settings of the four AGC models
+#   S8  tier1_year     Tier 1 by survey year and the survey composition
+#   S9  tier2_strata   Tier 2 strata: ecoregion means, effective n, totals and leave-one-year-out range
+#   S10 national_year  National AGC by year and method (95 % CI)
+#   S11 uncertainty    Clustering, uncertainty parameters and checks of the totals
+#   S12 site_eco       Site-level accuracy by ecoregion
+#   S13 lolo           Accuracy for each ecoregion when it is held out
+#   S14 sample_level   Sample-level accuracy by validation design, method and sample set
+#   S15 inventory_s2   Inventory-level validation on the Sentinel-2 set (aim 2)
+#   S16 dist_cv        Distance to AGC samples and between-year CV by ecoregion
+# 20 Dec 2026 (RSASE, 6,000-word limit): Table 1 moved to S1, the Sentinel-2 block of
+# the inventory table to S15, and the other Supplement tables moved one number down.
 # Dropped from P4v2: the 22 ROIs (S4), the cover model (S8 classes, S9) and the
 # cover columns of Table 1.
 #
@@ -68,10 +71,11 @@ TAB <- list(
     2023,       1015,        1008)
 )
 # Table numbers by key: change here when the order of first citation is known
-TABNUM <- c(data = "1", totals = "2", inventory = "3",
-            samples_year = "S1", s2_avail = "S2", pa_cv = "S3", in_extent = "S4", extent_kkp = "S5",
-            rf_settings = "S6", tier1_year = "S7", tier2_strata = "S8", national_year = "S9",
-            uncertainty = "S10", site_eco = "S11", lolo = "S12", sample_level = "S13", dist_cv = "S14")
+TABNUM <- c(totals = "1", inventory = "2",
+            data = "S1", samples_year = "S2", s2_avail = "S3", pa_cv = "S4", in_extent = "S5",
+            extent_kkp = "S6", rf_settings = "S7", tier1_year = "S8", tier2_strata = "S9",
+            national_year = "S10", uncertainty = "S11", site_eco = "S12", lolo = "S13",
+            sample_level = "S14", inventory_s2 = "S15", dist_cv = "S16")
 # 25 Nov 2026: order of first citation in the manuscript (s2_avail is cited in the
 # Sentinel-2 methods before pa_cv; tier1_year and tier2_strata in Results 3.2 before national_year)
 # Table reference for notes, e.g. tref("uncertainty") -> "Table S10" (follows TABNUM)
@@ -251,9 +255,9 @@ if (!is.null(iu) && !is.null(im)) {
 }
 
 # =============================================================================
-# Table 1: field data by ecoregion
+# data: field data by ecoregion
 # =============================================================================
-step("Table 1")
+step(tref("data"))
 cnt <- src("P4_counts_ecoregion_year.csv")
 if (!is.null(eco)) {
   yrs <- if (!is.null(cnt)) {
@@ -314,9 +318,9 @@ if (!is.null(eco)) {
 }
 
 # =============================================================================
-# Table 2: AGC totals by method, by ecoregion and for Indonesia
+# totals: AGC totals by method, by ecoregion and for Indonesia
 # =============================================================================
-step("Table 2")
+step(tref("totals"))
 lyr <- src("P4_tier2_eco_loyo.csv")
 if (!is.null(eco) && !is.null(px_nat)) {
   t2 <- eco |> dplyr::arrange(eco_id == 0, dplyr::desc(area_km2)) |>
@@ -388,9 +392,9 @@ if (!is.null(eco) && !is.null(px_nat)) {
 }
 
 # =============================================================================
-# Table 3: inventory-level validation
+# inventory (all AGC samples) and inventory_s2 (Sentinel-2 set): inventory-level validation
 # =============================================================================
-step("Table 3")
+step(paste(tref("inventory"), "and", tref("inventory_s2")))
 if (!is.null(im)) {
   T3d <- im |>
     dplyr::mutate(sample_set = factor(sample_set, levels = names(SET_NAME)),
@@ -400,11 +404,9 @@ if (!is.null(im)) {
     dplyr::mutate(method = as.character(method)) |>
     collapse_same(c("sample_set", "level"), c("RMSE_mean", "MEC_mean", "bias_pct_mean", "slope_mean"))
   first_in <- function(x) c(TRUE, x[-1] != x[-length(x)])
-  T3 <- T3d |>
-    dplyr::mutate(new_set = first_in(as.character(sample_set)),
-                  new_lev = first_in(paste(sample_set, level))) |>
-    dplyr::transmute(`Sample set` = ifelse(new_set, SET_NAME[as.character(sample_set)], ""),
-                     Unit = ifelse(new_lev, LEVEL_NAME[as.character(level)], ""),
+  inv_tab <- function(d) d |>
+    dplyr::mutate(new_lev = first_in(as.character(level))) |>
+    dplyr::transmute(Unit = ifelse(new_lev, LEVEL_NAME[as.character(level)], ""),
                      `Units (n)` = ifelse(new_lev, num(n_units, 0), ""),
                      `Samples (n)` = ifelse(new_lev, num(n_samples, 0), ""),
                      Method = method_label,
@@ -414,15 +416,15 @@ if (!is.null(im)) {
                      MEC = rng(MEC_mean, MEC_q025, MEC_q975, 2),
                      `Bias (%)` = num(bias_pct_mean, 1),
                      Slope = num(slope_mean, 2))
+  T3 <- inv_tab(T3d |> dplyr::filter(sample_set == "all"))
+  T3s <- inv_tab(T3d |> dplyr::filter(sample_set == "s2"))
   for (i in seq_len(nrow(im))) {
     r <- im[i, ]
     key <- sprintf("inv_%s_%s_%s", r$sample_set, r$level, gsub("[^a-z0-9]+", "_", tolower(r$method)))
     derive(paste0(sub("_+$", "", key), "_MEC"), r$MEC_mean, "P4_inventory_metrics MEC_mean")
   }
   nrep <- im |> dplyr::distinct(level, n_repeats)
-  save_table("inventory",
-             "Accuracy of the mean AGC of sites, meadows and ecoregions held out of training, by estimation method.",
-             T3, c(sprintf("Units: site = 100 m block, samples of its main survey year (n >= %d), held out in the 100 m block design; meadow = DBSCAN cluster (n >= %d), held out in the cluster design; ecoregion (n >= %d), held out in the ecoregion design.",
+  inv_notes <- c(sprintf("Units: site = 100 m block, samples of its main survey year (n >= %d), held out in the 100 m block design; meadow = DBSCAN cluster (n >= %d), held out in the cluster design; ecoregion (n >= %d), held out in the ecoregion design.",
                            CFG$min_n_site, CFG$min_n_meadow, CFG$min_n_eco),
                    sprintf("Each unit mean is the mean of the out-of-fold predictions of its samples; metrics compare the unit means with the field unit means. Mean over %s repeats (ecoregion: %s seeds); MEC with the 2.5-97.5 percentile range.",
                            paste(unique(nrep$n_repeats[nrep$level != "ecoregion"]), collapse = ", "),
@@ -430,7 +432,13 @@ if (!is.null(im)) {
                    sprintf("Sentinel-2 set: AGC samples of the %d-%d surveys with a clear Sentinel-2 L2A pixel (n = %s); every method is trained and tested on these samples only (%s).",
                            min(CFG$s2_years), max(CFG$s2_years), num(N_S2, 0), tref("s2_avail")),
                    "Tier 1: training national mean. Tier 2: training ecoregion mean (n >= 30), else Tier 1. Local mean: training mean of the same meadow (n >= 10), else Tier 2. Methods equal by definition in a design share one row.",
-                   "MEC: 1 - SSE / sum((obs - mean(obs))^2). Bias: (mean pred - mean obs) / mean obs x 100. Slope: cov(obs, pred) / var(obs) of the unit means (1 = no shrinkage toward the mean)."))
+                   "MEC: 1 - SSE / sum((obs - mean(obs))^2). Bias: (mean pred - mean obs) / mean obs x 100. Slope: cov(obs, pred) / var(obs) of the unit means (1 = no shrinkage toward the mean).")
+  save_table("inventory",
+             "Accuracy of the mean AGC of sites, meadows and ecoregions held out of training, by method, with all AGC samples.",
+             T3, inv_notes[-3])
+  save_table("inventory_s2",
+             "Accuracy of the mean AGC of sites, meadows and ecoregions held out of training, by method, for the S2 set.",
+             T3s, inv_notes)
 }
 
 # =============================================================================
